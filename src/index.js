@@ -58,7 +58,6 @@ function App() {
 }
 
 function Header() {
-  // const style = { color: "red", fontSize: "48px", textTransform: "uppercase" };
   const style = {};
 
   return (
@@ -78,7 +77,6 @@ function Menu() {
       <h2>Our Menu</h2>
 
       {numPizzas > 0 ? (
-        // React fragment it enables to have more than one element without the use of a div
         <>
           <p>
             Authentic Italian cuisin. 6 creative dishes to choose from. All from
@@ -94,38 +92,17 @@ function Menu() {
       ) : (
         <p>We are still working on our menu. Please come back later</p>
       )}
-
-      {/* <Pizza
-        name="Pizza Spinaci"
-        ingredients="Tomato, mozarella, spinach, and ricotta cheese"
-        photoName="pizzas/spinaci.jpg"
-        price={10} // in order to pass it in as a number and not as a string
-      />
-      <Pizza
-        name="Pizza Funghi"
-        ingredients="Tomato, mushrooms"
-        photoName="pizzas/funghi.jpg"
-        price={12}
-      /> */}
     </main>
   );
 }
 
 function Pizza({ pizzaObj }) {
-  //  if (pizzaObj.soldOut) return null;
-
   return (
     <li className={`pizza ${pizzaObj.soldOut ? "sold-out" : ""}`}>
       <img src={pizzaObj.photoName} alt={pizzaObj.name} />
       <div>
         <h3>{pizzaObj.name}</h3>
         <p>{pizzaObj.ingredients}</p>
-
-        {/* {pizzaObj.soldOut ? (
-          <span>SOLD OUT</span>
-        ) : (
-          <span>{pizzaObj.price}</span>
-        )} */}
 
         <span>{pizzaObj.soldOut ? "SOLD OUT" : pizzaObj.price}</span>
       </div>
@@ -139,9 +116,6 @@ function Footer() {
   const closeHour = 22;
   const isOpen = hour >= openHour && hour <= closeHour;
 
-  // if (hour => openHour && hour <= closeHour) alert("We're currently open");
-  // else alert("Sorry we're closed");
-
   return (
     <footer className="footer">
       {isOpen ? (
@@ -154,9 +128,6 @@ function Footer() {
       )}
     </footer>
   );
-
-  // Old way
-  //return React.createElement("footer", null, "We're currently open");
 }
 
 function Order({ closeHour, openHour }) {
